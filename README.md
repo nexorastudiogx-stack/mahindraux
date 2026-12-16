@@ -8,7 +8,9 @@ Open `index.html` in a modern browser. Keep the accompanying CSS and JavaScript 
 
 Use the navigation to explore the research, sample interviews, discoverability study, feature map, provisional personas, design principles, wireframes and prototype. In the prototype, switch between parked and driving, try the quick climate controls and steering shortcuts, and search for settings while parked. On a phone, swipe the display strip to see all three screens.
 
-The spatial cockpit offers a flat view and respects reduced-motion preferences. The 540° camera lab supports drag rotation, keyboard arrows, zoom, camera presets and simulated parking scenarios. Its procedural vehicle and virtual bonnet are conceptual illustrations. No live vehicle or camera feed is connected. Camera UX opportunities distinguish a public report from design hypotheses and include a validation plan.
+The spatial cockpit offers a flat view and respects reduced-motion preferences. The 540° camera lab supports drag rotation, keyboard arrows, zoom, camera presets and simulated parking scenarios. The exterior spin uses 39 XUV 7XO images from the [CarDekho 360° gallery](https://www.cardekho.com/mahindra-xuv-7xo-360-view.htm). Image rights remain with their respective owners. Confirm permission before public reuse. The virtual bonnet is a conceptual schematic. No live vehicle or camera feed is connected. Camera UX opportunities distinguish a public report from design hypotheses and include a validation plan.
+
+Scroll entry animations and subtle pointer depth are available across the case study. Reduced-motion preferences and small screens limit these effects.
 
 ## Research boundaries
 

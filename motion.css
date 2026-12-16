@@ -1,0 +1,10 @@
+/* Keep content readable before scripts load or if motion is disabled. */
+.reveal,.reveal.in-view{opacity:1;transform:none}
+.motion-depth{transform-origin:50% 65%}
+.motion-tilt{rotate:1 0 0 var(--tilt,0deg);transition:rotate .25s ease}
+@media(prefers-reduced-motion:reduce){
+  .motion-tilt{rotate:none;transition:none}
+}
+@media(max-width:760px){
+  .motion-tilt{rotate:none;transition:none}
+}

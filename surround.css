@@ -28,3 +28,32 @@
 .surround-research a{font-size:13px;color:#edbd89;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.surround-research{grid-template-columns:1fr 1fr}.surround-top,.surround-controls,.surround-scenarios{padding:14px}.surround-lab button{padding:9px 11px}.surround-viewport{height:310px}}
 @media(max-width:480px){.surround-research{grid-template-columns:1fr}.surround-hint{font-size:10px}.surround-hud,.surround-hud-right{font-size:10px;top:9px}.surround-hud{left:9px}.surround-hud-right{right:9px}}
+#surround-canvas{display:grid;grid-template-columns:1fr;overflow:hidden;outline-offset:-5px;user-select:none}
+.vehicle-photo{width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;display:grid;place-items:center;background:#30251c}
+.vehicle-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:center;pointer-events:none}
+.vehicle-photo{position:relative;isolation:isolate}
+.vehicle-photo:before{content:"";position:absolute;inset:-25px;z-index:-1;background:linear-gradient(#24170dd1,#24170dd1),url("assets/7xo/frame-06.jpg") center/cover;filter:blur(24px)}
+.vehicle-photo img{object-fit:contain}
+.is-bonnet .vehicle-photo:before{display:none}
+.is-blocked .surround-hint{display:none}
+.surround-viewport.is-bonnet #surround-canvas{grid-template-columns:minmax(0,1fr) minmax(180px,28%)}
+.is-bonnet .vehicle-photo img{object-fit:contain}
+.bonnet-diagram{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;background:radial-gradient(ellipse at center,#513b2a,#211912);color:#e6c49e;border-left:1px solid #71523b;min-height:0}
+.bonnet-diagram svg{width:100%;height:80%;max-height:400px}
+.bonnet-diagram span{font-size:12px;text-align:center}
+.camera-unavailable{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#f0d7ba;background:#302219}
+.camera-unavailable span{font-size:14px}
+.vehicle-photo[hidden],.bonnet-diagram[hidden],.camera-unavailable[hidden]{display:none}
+.is-blocked #surround-canvas{grid-template-columns:1fr}
+.surround-hud,.surround-hud-right,.surround-hint{background:#211710e8;color:#f3ddc4}
+.surround-section .note a{color:#edbd89;text-decoration:underline}
+@media(max-width:760px){
+  .surround-viewport{height:auto;min-height:0}
+  #surround-canvas{height:auto}
+  .vehicle-photo{aspect-ratio:1.5;height:auto}
+  .vehicle-photo img{height:auto;aspect-ratio:1.5;object-fit:contain}
+  .surround-viewport.is-bonnet #surround-canvas{grid-template-columns:1fr}
+  .bonnet-diagram{border-left:0;border-top:1px solid #71523b;padding:9px}
+  .bonnet-diagram svg{height:190px}
+  .camera-unavailable{min-height:240px}
+}

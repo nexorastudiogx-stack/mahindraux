@@ -10,11 +10,13 @@
   <link rel="stylesheet" href="cockpit.css">
   <link rel="stylesheet" href="spatial.css">
   <link rel="stylesheet" href="surround.css">
+  <link rel="stylesheet" href="motion.css">
   <script defer src="app.js"></script>
   <script defer src="cockpit.js"></script>
   <script defer src="evidence.js"></script>
   <script defer src="spatial.js"></script>
   <script defer src="surround.js"></script>
+  <script defer src="motion.js"></script>
 </head>
 <body>
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -503,7 +505,27 @@
             </div>
           </div>
           <div class="surround-viewport" id="surround-viewport">
-            <canvas id="surround-canvas" tabindex="0" aria-label="Interactive three-dimensional vehicle. Drag to rotate, or use arrow keys. Use plus and minus to zoom."></canvas>
+            <div id="surround-canvas" tabindex="0" role="region" aria-label="XUV 7XO exterior photo rotation. Drag horizontally or use arrow keys. Use plus and minus to zoom.">
+              <div class="vehicle-photo"><img id="vehicle-frame" src="assets/7xo/frame-06.jpg" alt="Mahindra XUV 7XO exterior, front three-quarter view" draggable="false"></div>
+              <div class="bonnet-diagram" hidden>
+                <svg viewBox="0 0 190 290" role="img" aria-label="Illustrative overhead bonnet coverage diagram">
+                  <defs><linearGradient id="bonnet-fill" x2="1" y2="1"><stop stop-color="#cfa879"/><stop offset="1" stop-color="#72513a"/></linearGradient></defs>
+                  <rect x="10" y="8" width="170" height="274" rx="25" fill="#211912" stroke="#846449" stroke-dasharray="4 4"/>
+                  <path d="M36 20H154M36 270H154" stroke="#816246" stroke-width="2"/>
+                  <g fill="#211b17" stroke="#a58a6b" stroke-width="2"><rect x="30" y="65" width="14" height="40" rx="5"/><rect x="146" y="65" width="14" height="40" rx="5"/><rect x="30" y="198" width="14" height="40" rx="5"/><rect x="146" y="198" width="14" height="40" rx="5"/></g>
+                  <path d="M62 28Q95 19 128 28L141 51 143 235 130 257Q95 266 60 257L47 235 49 51Z" fill="url(#bonnet-fill)" stroke="#d4b38e" stroke-width="2"/>
+                  <path d="M55 88 66 64Q95 57 124 64L135 88 129 106H61Z" fill="#3b3731" stroke="#a88c70"/>
+                  <path d="M61 112H129L132 204 124 223H66L58 204Z" fill="#5a4433" stroke="#a88c70"/>
+                  <path d="M61 227H129L121 246H69Z" fill="#3b3731" stroke="#a88c70"/>
+                  <path d="M60 39Q95 30 130 39L135 78 55 78Z" fill="#e2b676" fill-opacity=".55" stroke="#f4d3a3" stroke-dasharray="4 3"/>
+                  <path d="M80 40 84 60M110 40 106 60" stroke="#f4d3a3" stroke-width="2"/>
+                  <circle class="diagram-obstacle" cx="36" cy="210" r="7" fill="#e79057" visibility="hidden"/>
+                  <circle class="diagram-bollard" cx="95" cy="16" r="6" fill="#e79057" visibility="hidden"/>
+                </svg>
+                <span>Virtual bonnet · schematic</span>
+              </div>
+              <div class="camera-unavailable" hidden><strong>Camera view unavailable</strong><span>Check surroundings directly.</span></div>
+            </div>
             <div class="surround-hud"><span class="surround-live"></span><span id="camera-status" role="status" aria-live="polite">Surround simulation · Clear</span></div>
             <div class="surround-hud-right" id="camera-angle">55°</div>
             <div class="surround-hint">Drag to rotate · Scroll within page normally</div>
@@ -520,7 +542,7 @@
             <p id="camera-message" role="status" aria-live="polite">Sample scene · Surround view available. Check surroundings directly.</p>
           </div>
         </div>
-        <p class="note">Concept simulation · Procedural vehicle illustration and synthetic scene. No live vehicle or camera is connected. The 540° view represents a transparent-bonnet concept. Actual camera coverage, image age and operating limits require vehicle validation.</p>
+        <p class="note">Exterior imagery · <a href="https://www.cardekho.com/mahindra-xuv-7xo-360-view.htm" target="_blank" rel="noopener">CarDekho XUV 7XO 360° gallery ↗</a>. The bonnet diagram and parking scenarios are conceptual. No live vehicle or camera is connected. Actual coverage and operating limits require vehicle validation.</p>
         <div class="subheading"><p class="chapter"><b>06C</b> / CAMERA UX RESEARCH</p><h3>Where visibility can improve.</h3></div>
         <p class="evidence-context">Mahindra describes a 540° surround system. Autocar found the view clear and easy to use. One public owner report describes a blank feed. These sources do not establish how frequently failures occur. The remaining opportunities below are design hypotheses.</p>
         <div class="surround-research">
