@@ -8,9 +8,13 @@
   <title>AdrenoX+ — A calmer cockpit | Automotive UX case study</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="cockpit.css">
+  <link rel="stylesheet" href="spatial.css">
+  <link rel="stylesheet" href="surround.css">
   <script defer src="app.js"></script>
   <script defer src="cockpit.js"></script>
   <script defer src="evidence.js"></script>
+  <script defer src="spatial.js"></script>
+  <script defer src="surround.js"></script>
 </head>
 <body>
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -32,7 +36,7 @@
         <span>ADRENO<span class="brand-plus">X+</span><small>UX FIELD STUDY</small></span>
       </a>
       <nav class="desktop-nav" aria-label="Case study navigation">
-        <a href="#challenge">Challenge</a><a href="#research">Research</a><a href="#discoverability">Findings</a><a href="#design">Design</a><a href="#prototype">Prototype</a><a href="#validation">Validation</a>
+        <a href="#challenge">Challenge</a><a href="#research">Research</a><a href="#discoverability">Findings</a><a href="#design">Design</a><a href="#prototype">Prototype</a><a href="#surround">540°</a><a href="#validation">Validation</a>
       </nav>
       <a class="header-cta" href="#prototype">Try prototype <svg class="icon"><use href="#i-arrow"/></svg></a>
     </div>
@@ -371,6 +375,48 @@
         </div>
       </div>
     </section>
+    <section class="section dark spatial-section" id="spatial">
+      <div class="wrap">
+        <p class="chapter"><b>05C</b> / SPATIAL COCKPIT</p>
+        <div class="section-intro"><h2>Depth with<br><em>purpose.</em></h2><p>Explore how the three display roles fit together in the proposed panoramic cockpit. Switch to a flat view whenever you prefer.</p></div>
+        <div class="spatial-shell">
+          <div class="spatial-toolbar">
+            <span>COCKPIT VISUALISATION</span>
+            <div class="spatial-switch" role="group" aria-label="Cockpit visualisation mode">
+              <button data-spatial-mode="3d" aria-pressed="true">3D view</button>
+              <button data-spatial-mode="flat" aria-pressed="false">Flat view</button>
+            </div>
+          </div>
+          <div class="spatial-stage" id="spatial-stage" aria-hidden="true">
+            <div class="spatial-entrance">
+              <div class="spatial-rig">
+                <div class="spatial-display spatial-passenger">
+                  <span>01 · PASSENGER</span>
+                  <div class="spatial-art"><i></i></div>
+                  <strong>Travel audio</strong><small>Passenger media</small>
+                </div>
+                <div class="spatial-display spatial-centre">
+                  <span>02 · CENTRE</span>
+                  <svg viewBox="0 0 300 115" preserveAspectRatio="xMidYMid slice">
+                    <g fill="none" stroke="#80634c" stroke-width="3"><path d="M-5 25 80 49 160 13 305 37M-10 89 83 73 177 96 306 59M36 -5 83 73 63 120M135 -5 128 39 177 96 188 120M245 -5 207 47 264 120"/></g>
+                    <path class="spatial-route" d="M15 116 83 73 126 80 176 47 207 47 266 5" fill="none" stroke="#edbe85" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="83" cy="73" r="7" fill="#fff0db"/>
+                  </svg>
+                  <strong>Route overview</strong><small>Navigation · Climate</small>
+                </div>
+                <div class="spatial-display spatial-driver">
+                  <span>03 · DRIVER</span>
+                  <div class="spatial-gauge"><b>0</b><small>km/h</small></div>
+                  <strong>P · Parked</strong><small>Driver display</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="spatial-legend"><span>01 · Passenger media</span><span>02 · Centre controls</span><span>03 · Driver information</span></div>
+        </div>
+        <p class="note">Concept visualisation · The display arrangement is illustrative. The 3D view responds gently to a mouse pointer. Touch and reduced-motion users can use the flat view.</p>
+      </div>
+    </section>
     <section class="section dark prototype-section" id="prototype">
       <div class="wrap">
         <p class="chapter"><b>06</b> / HIGH-FIDELITY COCKPIT</p>
@@ -442,6 +488,49 @@
           <p id="recovery-feedback" role="status" aria-live="polite">Sample status · Doors locked. Last confirmed 12 min ago.</p>
         </div>
         <p class="note">Concept simulation · Screen roles, shortcut assignments and driving restrictions are proposed. The emblem is a simplified visual representation. No vehicle is connected.</p>
+      </div>
+    </section>
+    <section class="section dark surround-section" id="surround">
+      <div class="wrap">
+        <p class="chapter"><b>06B</b> / 540° CAMERA EXPERIENCE</p>
+        <div class="section-intro"><h2>See the space<br><em>around you.</em></h2><p>Explore a proposed XUV 7XO surround-camera interface. Rotate the vehicle, switch views and test how the interface communicates a missing camera feed.</p></div>
+        <div class="surround-lab">
+          <div class="surround-top">
+            <div><span class="surround-eyebrow">INTERACTIVE CAMERA LAB</span><h3>XUV 7XO · Surround view</h3></div>
+            <div class="surround-switch" role="group" aria-label="Camera view mode">
+              <button data-camera-mode="360" aria-pressed="true">360° surround</button>
+              <button data-camera-mode="540" aria-pressed="false">540° bonnet</button>
+            </div>
+          </div>
+          <div class="surround-viewport" id="surround-viewport">
+            <canvas id="surround-canvas" tabindex="0" aria-label="Interactive three-dimensional vehicle. Drag to rotate, or use arrow keys. Use plus and minus to zoom."></canvas>
+            <div class="surround-hud"><span class="surround-live"></span><span id="camera-status" role="status" aria-live="polite">Surround simulation · Clear</span></div>
+            <div class="surround-hud-right" id="camera-angle">55°</div>
+            <div class="surround-hint">Drag to rotate · Scroll within page normally</div>
+          </div>
+          <div class="surround-controls">
+            <div class="camera-presets" role="group" aria-label="Camera angle">
+              <button data-angle="0">Front</button><button data-angle="90">Right</button><button data-angle="180">Rear</button><button data-angle="270">Left</button><button data-angle="55" aria-pressed="true">Orbit</button>
+            </div>
+            <div class="camera-zoom" role="group" aria-label="Camera zoom"><button id="camera-minus" aria-label="Zoom out">−</button><button id="camera-plus" aria-label="Zoom in">+</button><button id="camera-reset">Reset</button></div>
+          </div>
+          <div class="surround-scenarios">
+            <label for="camera-scenario">Try a parking scenario</label>
+            <select id="camera-scenario"><option value="clear">Clear space</option><option value="kerb">Kerb near wheel</option><option value="bollard">Bollard ahead</option><option value="blocked">Camera unavailable</option></select>
+            <p id="camera-message" role="status" aria-live="polite">Sample scene · Surround view available. Check surroundings directly.</p>
+          </div>
+        </div>
+        <p class="note">Concept simulation · Procedural vehicle illustration and synthetic scene. No live vehicle or camera is connected. The 540° view represents a transparent-bonnet concept. Actual camera coverage, image age and operating limits require vehicle validation.</p>
+        <div class="subheading"><p class="chapter"><b>06C</b> / CAMERA UX RESEARCH</p><h3>Where visibility can improve.</h3></div>
+        <p class="evidence-context">Mahindra describes a 540° surround system. Autocar found the view clear and easy to use. One public owner report describes a blank feed. These sources do not establish how frequently failures occur. The remaining opportunities below are design hypotheses.</p>
+        <div class="surround-research">
+          <article><span>01 · REPORTED FAILURE</span><h4>Make a blank feed explicit</h4><p>One owner reported a blank 540° camera. Show the affected view as unavailable, remove stale imagery and offer a safe retry when stationary.</p><a href="https://www.team-bhp.com/forum/official-new-car-reviews/304077-2026-mahindra-xuv-7xo-review-44.html" target="_blank" rel="noopener">Owner report ↗</a></article>
+          <article><span>02 · DESIGN HYPOTHESIS</span><h4>Clarify the view origin</h4><p>Label front, rear and bonnet views. Make reconstructed areas distinct from current camera imagery so drivers understand what they are seeing.</p></article>
+          <article><span>03 · DESIGN HYPOTHESIS</span><h4>Surface the closest edge</h4><p>For a kerb near a wheel, propose a contextual side view and a clear boundary indicator. Validate detection and false alerts before enabling it.</p></article>
+          <article><span>04 · DESIGN HYPOTHESIS</span><h4>Show freshness and limits</h4><p>Mark delayed or unavailable frames and camera obstruction. Avoid implying a clear path when coverage is incomplete.</p></article>
+          <article><span>05 · DESIGN HYPOTHESIS</span><h4>Keep view changes predictable</h4><p>Use consistent front, side and rear controls. Test automatic view selection against manual selection in stationary parking simulations.</p></article>
+          <article><span>06 · VALIDATION PLAN</span><h4>Test the parking task</h4><p>Compare time to identify a kerb, missed obstacles, view-selection errors and confidence. Include camera failure and low-light scenarios with trained participants.</p><a href="https://auto.mahindra.com/on/demandware.static/-/Sites-amc-Library/en_IN/v1767599541819/brochures/X7XO/X7XO_brochure.pdf#page=20" target="_blank" rel="noopener">Mahindra brochure ↗</a> · <a href="https://www.autocarindia.com/car-reviews-amp/mahindra-xuv-7xo-review-the-x-factor-440299" target="_blank" rel="noopener">Autocar review ↗</a></article>
+        </div>
       </div>
     </section>
     <section class="section paper" id="validation">
